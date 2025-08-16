@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CrazzyCars.pk — Invoice</title>
+    <style>
+        :root {
+            --bg: #283b66;
+            --card: #111827;
+            --muted: #1f2937;
+            --text: #e5e7eb;
+            --accent: #22c55e;
+            --danger: #ef4444;
+            --note: #9ca3af;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji";
+            background: linear-gradient(120deg, #0b1220, #0f172a);
+            color: var(--text);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 24px;
+            background: rgba(17, 24, 39, .6);
+            backdrop-filter: blur(8px);
+            border: 1px solid #1f2937;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 16rem;
+            height: 9rem;
+            min-width: 1.5rem;
+            min-height: 1.5rem;
+            border-radius: 12px;
+            background: repeating-linear-gradient(45deg, #1f2937, #1f2937 10px, transparent 10px, transparent 20px), linear-gradient(135deg, #22c55e, #16a34a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 20px;
+            letter-spacing: .3px;
+        }
+
+        .btn {
+            appearance: none;
+            border: none;
+            padding: 10px 14px;
+            border-radius: 12px;
+            background: #1f2937;
+            color: var(--text);
+            cursor: pointer;
+            font-weight: 600;
+            transition: .18s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+            background: #2a3649;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #06240e;
+        }
+
+        .btn-primary:hover {
+            filter: brightness(1.05);
+        }
+
+        .btn-danger {
+            background: #b91c1c;
+        }
+
+        .grid {
+            display: grid;
+            gap: 16px;
+        }
+
+        .grid-2 {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .card {
+            background: rgba(15, 23, 42, .75);
+            border: 1px solid #1f2937;
+            border-radius: 18px;
+            padding: 16px;
+        }
+
+        label {
+            font-size: 12px;
+            color: var(--note);
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 12px;
+            border: 1px solid #334155;
+            background: #0b1220;
+            color: var(--text);
+            outline: none;
+        }
+
+        textarea {
+            min-height: 72px;
+            resize: vertical;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            border-bottom: 1px solid #1f2937;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            font-size: 12px;
+            color: var(--note);
+            font-weight: 600;
+        }
+
+        tfoot td {
+            border: none;
+        }
+
+        .right {
+            text-align: right;
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .flex {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .muted {
+            color: var(--note);
+            font-size: 12px;
+        }
+
+        .totals {
+            width: 100%;
+            max-width: 380px;
+            margin-left: auto;
+        }
+
+        .badge {
+            font-size: 12px;
+            padding: 4px 8px;
+            border-radius: 999px;
+            background: #0b1220;
+            border: 1px solid #334155;
+            color: var(--note);
+        }
+
+        .saved {
+            width: 100%;
+            overflow: auto;
+            max-height: 280px;
+            border-radius: 12px;
+            border: 1px solid #1f2937;
+        }
+
+        .saved table tr:hover {
+            background: #0c1426;
+        }
+
+        /* Print styles */
+        @media print {
+            body {
+                background: #fff;
+            }
+
+            .container {
+                box-shadow: none;
+                border: none;
+                background: #fff;
+                color: #000;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+
+            input,
+            textarea {
+                border: none;
+                padding: 0;
+            }
+
+            .card {
+                border: none;
+                padding: 0;
+            }
+
+            table th,
+            table td {
+                border-color: #e5e7eb;
+            }
+
+            .totals {
+                max-width: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div class="brand">
+                <div class="logo"><img src="2.png" alt="Logo"></div>
+                <div>
+                    <h1>Invoice</h1>
+                    <h5>+92 328 4010007</h5>
+                    <div class="muted">
+                        Ignite your car passion -
+                        <span id="statusText">Unsaved</span>
+                        <br>
+                        WhatsApp: <a href="https://wa.me/923284010007" target="_blank" style="color:inherit;">+92 328 4010007</a>
+                        <br>
+                        Instagram: <a href="https://instagram.com/crazzycars.pk" target="_blank" style="color:inherit;">@crazzycars.pk</a>
+                    </div>
+                </div>
+            </div>
+            <div class="actions no-print">
+                <button class="btn" id="newBtn">New</button>
+                <button class="btn" id="saveBtn">Save</button>
+                <button class="btn" id="duplicateBtn">Duplicate</button>
+                <button class="btn" id="deleteBtn">Delete</button>
+                <button class="btn" id="printBtn">Print</button>
+                <button class="btn" id="exportBtn">Export JSON</button>
+                <label class="btn" for="importFile">Import JSON</label>
+                <input type="file" id="importFile" accept="application/json" class="no-print" style="display:none" />
+            </div>
+        </header>
+
+        <div class="grid grid-2">
+            <section class="card">
+                <div class="grid grid-2">
+                    <div>
+                        <label>Invoice No</label>
+                        <input id="invoiceNo" />
+                    </div>
+                    <div>
+                        <label>Date</label>
+                        <input type="date" id="invoiceDate" />
+                    </div>
+                    <div>
+                        <label>Customer Name</label>
+                        <input id="customerName" placeholder="e.g., Ali Raza" />
+                    </div>
+                    <div>
+                        <label>Phone</label>
+                        <input id="customerPhone" placeholder="03xxxxxxxxx" />
+                    </div>
+                    <div>
+                        <label>Address</label>
+                        <input id="customerAddress" placeholder="Gujranwala, PK" />
+                    </div>
+                    <div>
+                        <label>Payment Method</label>
+                        <select id="paymentMethod">
+                            <option>COD</option>
+                            <option>Card</option>
+                            <option>Bank Transfer</option>
+                            <option>EasyPaisa</option>
+                            <option>JazzCash</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="flex" style="justify-content:space-between;">
+
+                    <div style="text-align:right">
+                        <div class="badge">Totals (PKR)</div>
+                        <table class="totals">
+                            <tbody>
+                                <tr>
+                                    <td>Subtotal</td>
+                                    <td class="right" id="subtotal">0</td>
+                                </tr>
+                                <tr>
+                                    <td>Tax (%)</td>
+                                    <td class="right"><input id="taxPct" type="number" value="0" step="0.01"
+                                            style="max-width:120px; text-align:right;"></td>
+                                </tr>
+                                <tr>
+                                    <td>Tax Amount</td>
+                                    <td class="right" id="taxAmt">0</td>
+                                </tr>
+                                <tr>
+                                    <td>Discount (%)</td>
+                                    <td class="right"><input id="discountPct" type="number" value="0" step="0.01"
+                                            style="max-width:120px; text-align:right;"></td>
+                                </tr>
+                                <tr>
+                                    <td>Discount Amount PKR </td>
+                                    <td class="right" id="discountAmt">0</td>
+                                </tr>
+                                <tr>
+                                    <td>Shipping</td>
+                                    <td class="right"><input id="shipping" type="number" value="0" step="1"
+                                            style="max-width:120px; text-align:right;"></td>
+                                </tr>
+                                <tr>
+                                    <td>Advance Payment</td>
+                                    <td class="right">
+                                        <input id="advancePayment" type="number" value="0" step="1"
+                                            style="max-width:120px; text-align:right;">
+                                    </td>
+                                </tr>
+                                <tr style="font-weight:800; font-size:18px;">
+                                    <td>Total</td>
+                                    <td class="right" id="grandTotal">0</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div style="margin-top:12px;">
+                    <label>Notes</label>
+                    <textarea id="notes" placeholder="Thank you for your purchase!"></textarea>
+                </div>
+            </section>
+        </div>
+
+        <section class="card" style="margin-top:16px;">
+            <div class="flex" style="justify-content:space-between;">
+                <div class="badge">Line Items</div>
+                <button class="btn btn-primary no-print" id="addRowBtn">+ Add Item</button>
+            </div>
+            <div style="overflow:auto; margin-top:10px;">
+                <table id="itemsTable">
+                    <thead>
+                        <tr>
+                            <th style="min-width:220px;">Item</th>
+                            <th>Qty</th>
+                            <th>Price</th>
+                            <th>Line Total</th>
+                            <th class="no-print">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="itemsBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="card no-print" style="margin-top:16px;">
+            <div class="flex" style="justify-content:space-between; margin-bottom:10px;">
+                <div class="badge">Saved Invoices</div>
+                <div class="muted">Stored locally in your browser</div>
+            </div>
+            <div class="saved">
+                <table id="savedTable">
+                    <thead>
+                        <tr>
+                            <th>Invoice No</th>
+                            <th>Date</th>
+                            <th>Customer</th>
+                            <th class="right">Total (PKR)</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="savedBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer class="muted" style="margin-top:12px; text-align:center;">CrazzyCars.pk — Thanks For Your Purchase - May
+            Happy with Your Ride</footer>
+    </div>
+
+    <script>
+        // ---------- Utilities ----------
+        const $ = (sel) => document.querySelector(sel);
+        const el = (t, cls) => { const e = document.createElement(t); if (cls) e.className = cls; return e; };
+        const money = (n) => Number(n || 0).toLocaleString('en-PK', { style: 'currency', currency: 'PKR' }).replace("PKR", "").trim();
+
+        const storeKey = 'cc_invoices_v1';
+        const counterKey = 'cc_invoice_counter';
+
+        const todayISO = () => new Date().toISOString().slice(0, 10);
+
+        function genInvoiceNo() {
+            const date = new Date();
+            const y = date.getFullYear();
+            const m = String(date.getMonth() + 1).padStart(2, '0');
+            const d = String(date.getDate()).padStart(2, '0');
+            const ctr = Number(localStorage.getItem(counterKey) || 1);
+            localStorage.setItem(counterKey, String(ctr + 1));
+            return `INV-${y}${m}${d}-${String(ctr).padStart(4, '0')}`;
+        }
+
+        function loadSaved() {
+            const arr = JSON.parse(localStorage.getItem(storeKey) || '[]');
+            return Array.isArray(arr) ? arr : [];
+        }
+
+        function saveAll(list) {
+            localStorage.setItem(storeKey, JSON.stringify(list));
+        }
+
+        // ---------- Invoice State ----------
+        let state = {
+            id: null,
+            invoiceNo: '',
+            date: todayISO(),
+            customer: { name: '', phone: '', address: '' },
+            paymentMethod: 'Cash',
+            items: [],
+            taxPct: 0,
+            discountPct: 0,
+            shipping: 0,
+            advancePayment: 0, // <-- Add this line
+            notes: ''
+        };
+
+        function addItemRow(item = { name: '', qty: 1, price: 0 }) {
+            const tr = el('tr');
+            // Item name
+            const tdName = el('td');
+            const nameInput = el('input');
+            nameInput.value = item.name;
+            nameInput.placeholder = 'e.g., Car Floor Mat';
+            tdName.appendChild(nameInput);
+
+            // Qty
+            const tdQty = el('td');
+            const qtyInput = el('input');
+            qtyInput.type = 'number';
+            qtyInput.step = '1';
+            qtyInput.min = '0';
+            qtyInput.value = item.qty;
+            tdQty.appendChild(qtyInput);
+
+            // Price
+            const tdPrice = el('td');
+            const priceInput = el('input');
+            priceInput.type = 'number';
+            priceInput.step = '0.01';
+            priceInput.min = '0';
+            priceInput.value = item.price;
+            tdPrice.appendChild(priceInput);
+
+            // Line total
+            const tdTotal = el('td');
+            const totalSpan = el('div');
+            totalSpan.textContent = '0';
+            totalSpan.style.textAlign = 'right';
+            tdTotal.appendChild(totalSpan);
+
+            // Actions
+            const tdAct = el('td', 'no-print');
+            const delBtn = el('button', 'btn btn-danger');
+            delBtn.textContent = 'Remove';
+            delBtn.onclick = () => { tr.remove(); syncStateFromDOM(); calcTotals(); markDirty(); };
+            tdAct.appendChild(delBtn);
+
+            tr.append(tdName, tdQty, tdPrice, tdTotal, tdAct);
+            $('#itemsBody').appendChild(tr);
+
+            // Change listeners
+            ;[nameInput, qtyInput, priceInput].forEach(inp => inp.addEventListener('input', () => {
+                syncStateFromDOM();
+                calcTotals();
+                markDirty();
+            }));
+        }
+
+        function syncStateFromDOM() {
+            state.invoiceNo = $('#invoiceNo').value.trim();
+            state.date = $('#invoiceDate').value || todayISO();
+            state.customer.name = $('#customerName').value.trim();
+            state.customer.phone = $('#customerPhone').value.trim();
+            state.customer.address = $('#customerAddress').value.trim();
+            state.paymentMethod = $('#paymentMethod').value;
+            state.taxPct = Number($('#taxPct').value || 0);
+            state.discountPct = Number($('#discountPct').value || 0);
+            state.shipping = Number($('#shipping').value || 0);
+            state.advancePayment = Number($('#advancePayment').value || 0); // <-- Add this line
+            state.notes = $('#notes').value;
+
+            // Read items
+            state.items = [];
+            document.querySelectorAll('#itemsBody tr').forEach(tr => {
+                const [nameEl, qtyEl, priceEl] = tr.querySelectorAll('input');
+                const name = nameEl.value.trim();
+                const qty = Number(qtyEl.value || 0);
+                const price = Number(priceEl.value || 0);
+                state.items.push({ name, qty, price });
+            });
+        }
+
+        function populateDOMFromState() {
+            $('#invoiceNo').value = state.invoiceNo || genInvoiceNo();
+            $('#invoiceDate').value = state.date || todayISO();
+            $('#customerName').value = state.customer.name || '';
+            $('#customerPhone').value = state.customer.phone || '';
+            $('#customerAddress').value = state.customer.address || '';
+            $('#paymentMethod').value = state.paymentMethod || 'Cash';
+            $('#advancePayment').value = state.advancePayment ?? 0;
+            $('#taxPct').value = state.taxPct ?? 0;
+            $('#discountPct').value = state.discountPct ?? 0;
+            $('#shipping').value = state.shipping ?? 0;
+            // <-- Add this line
+            $('#notes').value = state.notes || '';
+
+            $('#itemsBody').innerHTML = '';
+            if (!state.items.length) addItemRow();
+            else state.items.forEach(addItemRow);
+
+            calcTotals();
+        }
+
+        function calcTotals() {
+            // Per row totals
+            let subtotal = 0;
+            document.querySelectorAll('#itemsBody tr').forEach(tr => {
+                const [nameEl, qtyEl, priceEl] = tr.querySelectorAll('input');
+                const qty = Number(qtyEl.value || 0);
+                const price = Number(priceEl.value || 0);
+                const line = qty * price;
+                tr.querySelector('td:nth-child(4) div').textContent = money(line);
+                subtotal += line;
+            });
+
+            const taxAmt = subtotal * (Number($('#taxPct').value || 0) / 100);
+            const discountAmt = subtotal * (Number($('#discountPct').value || 0) / 100);
+            const shipping = Number($('#shipping').value || 0);
+            const advancePayment = Number($('#advancePayment').value || 0); // <-- Add this line
+            const grand = subtotal + taxAmt - discountAmt + shipping - advancePayment; // <-- Update calculation
+
+            $('#subtotal').textContent = money(subtotal);
+            $('#taxAmt').textContent = money(taxAmt);
+            $('#discountAmt').textContent = money(discountAmt);
+            $('#grandTotal').textContent = money(grand);
+        }
+
+        function markDirty() { $('#statusText').textContent = 'Unsaved'; }
+        function markSaved() { $('#statusText').textContent = 'Saved'; }
+
+        // ---------- Save / Load ----------
+        function saveCurrent() {
+            syncStateFromDOM();
+            const list = loadSaved();
+            // If existing id, update; else push new
+            let id = state.id || crypto.randomUUID();
+            state.id = id;
+            // ensure invoiceNo present
+            if (!state.invoiceNo) state.invoiceNo = genInvoiceNo();
+
+            const record = { ...state, total: computeGrandTotal(state) };
+            const idx = list.findIndex(x => x.id === id);
+            if (idx >= 0) list[idx] = record; else list.unshift(record);
+            saveAll(list);
+            renderSavedTable();
+            markSaved();
+        }
+
+        function computeGrandTotal(s) {
+            const subtotal = s.items.reduce((a, b) => a + (Number(b.qty || 0) * Number(b.price || 0)), 0);
+            const taxAmt = subtotal * (Number(s.taxPct || 0) / 100);
+            const discountAmt = subtotal * (Number(s.discountPct || 0) / 100);
+            const grand = subtotal + taxAmt - discountAmt + Number(s.shipping || 0) - Number(s.advancePayment || 0); // <-- Update calculation
+            return grand;
+        }
+
+        function renderSavedTable() {
+            const body = $('#savedBody');
+            body.innerHTML = '';
+            const list = loadSaved();
+            for (const inv of list) {
+                const tr = el('tr');
+                tr.innerHTML = `
+          <td>${inv.invoiceNo}</td>
+          <td>${inv.date}</td>
+          <td>${inv.customer?.name || ''}</td>
+          <td class="right">${money(inv.total)}</td>
+          <td>
+            <button class="btn" data-id="${inv.id}" data-act="load">Load</button>
+            <button class="btn btn-danger" data-id="${inv.id}" data-act="remove">Delete</button>
+          </td>
+        `;
+                body.appendChild(tr);
+            }
+
+            body.querySelectorAll('button').forEach(btn => {
+                btn.addEventListener('click', e => {
+                    const id = e.target.getAttribute('data-id');
+                    const act = e.target.getAttribute('data-act');
+                    const list = loadSaved();
+                    const idx = list.findIndex(x => x.id === id);
+                    if (idx < 0) return;
+                    if (act === 'load') {
+                        state = JSON.parse(JSON.stringify(list[idx]));
+                        populateDOMFromState();
+                        markSaved();
+                    } else if (act === 'remove') {
+                        if (confirm('Delete this invoice?')) {
+                            list.splice(idx, 1);
+                            saveAll(list);
+                            renderSavedTable();
+                        }
+                    }
+                })
+            })
+        }
+
+        function resetNew() {
+            state = { id: null, invoiceNo: genInvoiceNo(), date: todayISO(), customer: { name: '', phone: '', address: '' }, paymentMethod: 'Cash', items: [{ name: '', qty: 1, price: 0 }], taxPct: 0, discountPct: 0, shipping: 0, advancePayment: 0, notes: '' }; // <-- Add advancePayment:0
+            populateDOMFromState();
+            markDirty();
+        }
+
+        function duplicateCurrent() {
+            syncStateFromDOM();
+            const copy = JSON.parse(JSON.stringify(state));
+            copy.id = null; // new id
+            copy.invoiceNo = genInvoiceNo();
+            state = copy;
+            populateDOMFromState();
+            markDirty();
+        }
+
+        // ---------- Import/Export ----------
+        function exportJSON() {
+            syncStateFromDOM();
+            const data = JSON.stringify(state, null, 2);
+            const blob = new Blob([data], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url; a.download = `${state.invoiceNo || 'invoice'}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function importJSON(file) {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const obj = JSON.parse(e.target.result);
+                    if (!obj.items) obj.items = [];
+                    state = obj;
+                    populateDOMFromState();
+                    markDirty();
+                } catch (err) { alert('Invalid JSON'); }
+            };
+            reader.readAsText(file);
+        }
+
+        // ---------- Event wiring ----------
+        $('#addRowBtn').addEventListener('click', () => { addItemRow(); markDirty(); });
+        $('#taxPct').addEventListener('input', () => { calcTotals(); markDirty(); });
+        $('#discountPct').addEventListener('input', () => { calcTotals(); markDirty(); });
+        $('#shipping').addEventListener('input', () => { calcTotals(); markDirty(); });
+        $('#advancePayment').addEventListener('input', () => { calcTotals(); markDirty(); }); // <-- Add this line
+
+        $('#saveBtn').addEventListener('click', saveCurrent);
+        $('#newBtn').addEventListener('click', resetNew);
+        $('#duplicateBtn').addEventListener('click', duplicateCurrent);
+        $('#deleteBtn').addEventListener('click', () => {
+            if (!state.id) { alert('Load a saved invoice first.'); return; }
+            const list = loadSaved();
+            const idx = list.findIndex(x => x.id === state.id);
+            if (idx >= 0 && confirm('Delete this invoice?')) { list.splice(idx, 1); saveAll(list); renderSavedTable(); resetNew(); }
+        });
+        $('#printBtn').addEventListener('click', () => { window.print(); });
+        $('#exportBtn').addEventListener('click', exportJSON);
+        $('#importFile').addEventListener('change', (e) => { if (e.target.files[0]) importJSON(e.target.files[0]); });
+
+        ;['#invoiceNo', '#invoiceDate', '#customerName', '#customerPhone', '#customerAddress', '#paymentMethod', '#notes'].forEach(sel => {
+            $(sel).addEventListener('input', markDirty);
+            $(sel).addEventListener('change', markDirty);
+        });
+
+        // ---------- Init ----------
+        resetNew();
+        renderSavedTable();
+    </script>
+</body>
+
+</html>
